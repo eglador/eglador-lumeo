@@ -51,6 +51,7 @@ export function DetailView({ images, imageTypes, onSelectImage, locale, inlineIm
                     key={crop.id}
                     image={image}
                     crop={crop}
+                    downloadLabel={messages.downloadCrop(crop.name)}
                     iconSize={11}
                     labelClassName="lumeo:flex lumeo:items-center lumeo:gap-1"
                   />

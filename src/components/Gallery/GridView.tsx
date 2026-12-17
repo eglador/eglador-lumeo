@@ -42,6 +42,7 @@ export function GridView({ images, imageTypes, onSelectImage, locale, inlineImag
                   key={crop.id}
                   image={image}
                   crop={crop}
+                  downloadLabel={messages.downloadCrop(crop.name)}
                   labelClassName={`${tagOutline} lumeo:flex lumeo:items-center lumeo:gap-0.5 lumeo:bg-white/90`}
                 />
               ))}

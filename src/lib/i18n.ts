@@ -9,6 +9,8 @@ export interface LumeoMessages {
   close: string;
   /** Gallery item's download button — always downloads the full-size original. */
   downloadOriginal: string;
+  /** Download button inside a crop badge's hover preview — downloads only that cropped region. */
+  downloadCrop: (name: string) => string;
   reasonType: string;
   reasonSize: string;
   reasonMaxFiles: string;
@@ -64,6 +66,7 @@ const en: LumeoMessages = {
   removeFile: (name) => `Remove file "${name}"`,
   close: "Close",
   downloadOriginal: "Download original",
+  downloadCrop: (name) => `Download "${name}" crop`,
   reasonType: "unsupported file type",
   reasonSize: "exceeds the size limit",
   reasonMaxFiles: "exceeds the allowed number of files",
@@ -120,6 +123,7 @@ const tr: LumeoMessages = {
   removeFile: (name) => `${name} dosyasını kaldır`,
   close: "Kapat",
   downloadOriginal: "Orijinali indir",
+  downloadCrop: (name) => `"${name}" kadrajını indir`,
   reasonType: "desteklenmeyen dosya tipi",
   reasonSize: "boyut sınırını aşıyor",
   reasonMaxFiles: "izin verilen dosya sayısını aşıyor",

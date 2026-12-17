@@ -383,6 +383,16 @@ interface LumeoImage {
 > as a blob first, so a cross-origin CDN needs CORS headers (`Access-Control-Allow-Origin`) for a
 > direct download; without them the original opens in a new tab instead.
 
+> Each crop badge on a gallery item shows that saved region as a hover preview. The preview stays
+> open while the pointer is on it (tap the badge instead on touch screens) and carries its own
+> download button, which saves **only** that cropped region as
+> `<fileName>-<crop name>.<ext>` — e.g. `headline-image-manset.jpg`. The crop is cut client-side
+> on a canvas at the original's own resolution, using `CropRegion.originalWidth`/`originalHeight`
+> to map the stored coordinates onto whatever size `url` actually serves, and keeps `mimeType`
+> when the browser can encode it (PNG/JPEG/WebP; anything else is saved as JPEG). This one needs
+> CORS headers too — there is no new-tab fallback, since a tab could only show the uncropped
+> original — and the button's icon turns red if the original can't be read into a canvas.
+
 ---
 
 ##### 1) `endpoints.upload` — `POST`
@@ -793,6 +803,8 @@ npm run storybook   # explore every component with mocked API responses
 npm run build       # tsup + tailwind CSS build -> dist/
 npm run typecheck
 ```
+
+Every released version is listed in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -1796,3 +1808,5 @@ npm run storybook   # her bileşeni sahte API yanıtlarıyla keşfedin
 npm run build       # tsup + tailwind CSS build -> dist/
 npm run typecheck
 ```
+
+Yayınlanan tüm sürümler [CHANGELOG.md](CHANGELOG.md) dosyasında listelidir.
